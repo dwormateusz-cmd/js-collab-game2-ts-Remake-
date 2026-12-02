@@ -1,0 +1,310 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eeeeee;
+    color: #222222;
+    font-family: Arial, sans-serif;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+.page-shell {
+    width: min(950px, calc(100% - 32px));
+    margin: 24px auto;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border: 1px solid #cccccc;
+    background: white;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.intro {
+    margin: 16px 0;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    align-items: start;
+    gap: 16px;
+}
+
+.sidebar,
+.main-column {
+    display: grid;
+    gap: 16px;
+}
+
+.panel {
+    padding: 16px;
+    border: 1px solid #cccccc;
+    background: #ffffff;
+}
+
+.panel h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.panel h3 {
+    margin: 22px 0 6px;
+    font-size: 16px;
+}
+
+.hint {
+    margin: 8px 0;
+    color: #555555;
+    font-size: 13px;
+}
+
+.energy-track {
+    height: 14px;
+    overflow: hidden;
+    border: 1px solid #aaaaaa;
+    background: #eeeeee;
+}
+
+.energy-bar {
+    width: 100%;
+    height: 100%;
+    background: #68a96b;
+}
+
+.energy-bar.is-low {
+    background: #c65a4e;
+}
+
+.inventory-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.inventory-list li {
+    margin: 6px 0;
+}
+
+.empty-inventory {
+    color: #666666;
+}
+
+.button,
+.direction-button {
+    padding: 8px 12px;
+    border: 1px solid #999999;
+    border-radius: 3px;
+    background: #f5f5f5;
+    color: #222222;
+    cursor: pointer;
+}
+
+.button:hover,
+.direction-button:hover:not(:disabled) {
+    background: #e5e5e5;
+}
+
+.button:disabled,
+.direction-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.save-panel label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.save-panel textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaaaaa;
+    resize: vertical;
+}
+
+.save-actions,
+.action-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.room-description {
+    min-height: 36px;
+    line-height: 1.5;
+}
+
+.game-result {
+    display: none;
+    padding: 10px;
+    border: 1px solid #bb7777;
+    background: #fff0f0;
+}
+
+.game-result.is-visible {
+    display: block;
+}
+
+.game-result.is-victory {
+    border-color: #72a47a;
+    background: #eff8ef;
+}
+
+.map {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: 420px;
+    margin: 12px auto;
+}
+
+.map-room {
+    position: relative;
+    display: grid;
+    min-height: 55px;
+    place-items: center;
+    padding: 6px;
+    border: 1px solid #aaaaaa;
+    background: #f5f5f5;
+    font-size: 13px;
+    text-align: center;
+}
+
+.map-passage {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    background: #4b9b57;
+}
+
+.map-passage.is-locked {
+    background: #d18a2e;
+}
+
+.passage-up,
+.passage-down {
+    left: 50%;
+    width: 24px;
+    height: 4px;
+    transform: translateX(-50%);
+}
+
+.passage-up {
+    top: -2px;
+}
+
+.passage-down {
+    bottom: -2px;
+}
+
+.passage-left,
+.passage-right {
+    top: 50%;
+    width: 4px;
+    height: 24px;
+    transform: translateY(-50%);
+}
+
+.passage-left {
+    left: -2px;
+}
+
+.passage-right {
+    right: -2px;
+}
+
+.map-room.is-current {
+    border: 2px solid #437b48;
+    background: #e4f2e5;
+    font-weight: bold;
+}
+
+.map-room.is-unknown {
+    color: #777777;
+    font-size: 20px;
+}
+
+.map-room.is-empty {
+    border-style: dashed;
+    background: #eeeeee;
+}
+
+.direction-pad {
+    display: grid;
+    width: max-content;
+    grid-template: repeat(2, 38px) / repeat(3, 42px);
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.direction-button {
+    padding: 0;
+    font-size: 18px;
+}
+
+.direction-up {
+    grid-area: 1 / 2;
+}
+
+.direction-left {
+    grid-area: 2 / 1;
+}
+
+.direction-down {
+    grid-area: 2 / 2;
+}
+
+.direction-right {
+    grid-area: 2 / 3;
+}
+
+.event-log {
+    max-height: 180px;
+    overflow-y: auto;
+    margin: 0;
+    padding-left: 22px;
+}
+
+.event-log li {
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+@media (max-width: 650px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .save-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 420px) {
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .save-panel {
+        grid-column: auto;
+    }
+}
