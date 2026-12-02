@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Gra przygodowa</title>
+        <link rel="stylesheet" href="/styles.css" />
+    </head>
+    <body>
+        <div class="page-shell">
+            <header class="site-header">
+                <h1>Gra przygodowa</h1>
+                <button class="button" id="new-game" type="button">Nowa gra</button>
+            </header>
+
+            <main>
+                <p class="intro">Znajdź kartę, uruchom generator i spróbuj uciec. Uważaj na energię.</p>
+
+                <div class="game-layout">
+                    <aside class="sidebar">
+                        <section class="panel energy-panel" aria-labelledby="energy-heading">
+                            <h2 id="energy-heading">Energia: <span id="energy-value">20/20</span></h2>
+                            <div class="energy-track" role="progressbar" aria-label="Poziom energii" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20">
+                                <div class="energy-bar" id="energy-bar"></div>
+                            </div>
+                            <p class="hint">Ruch i akcje zużywają energię.</p>
+                        </section>
+
+                        <section class="panel" aria-labelledby="inventory-heading">
+                            <h2 id="inventory-heading">Ekwipunek</h2>
+                            <ul class="inventory-list" id="inventory"></ul>
+                        </section>
+
+                        <section class="panel save-panel" aria-labelledby="save-heading">
+                            <h2 id="save-heading">Zapis gry</h2>
+                            <label for="save-data">Wklej lub skopiuj zapis:</label>
+                            <textarea id="save-data" rows="18" spellcheck="false" placeholder="Tutaj pojawi się zapis"></textarea>
+                            <div class="save-actions">
+                                <button class="button" id="export-save" type="button">Eksportuj</button>
+                                <button class="button" id="import-save" type="button">Wczytaj</button>
+                            </div>
+                        </section>
+                    </aside>
+
+                    <div class="main-column">
+                        <section class="panel room-panel" aria-labelledby="room-title">
+                            <h2 id="room-title">Start</h2>
+                            <p class="room-description" id="room-description"></p>
+                            <p class="game-result" id="game-result" role="status"></p>
+
+                            <h3>Mapa</h3>
+                            <p class="hint">Pełna krawędź to ściana. Zielony znacznik to przejście, pomarańczowy oznacza zamknięte drzwi.</p>
+                            <div class="map" id="map" aria-label="Mapa pomieszczeń"></div>
+
+                            <h3>Ruch</h3>
+                            <div class="direction-pad" aria-label="Kierunki ruchu">
+                                <button class="direction-button direction-up" type="button" data-direction="gora" aria-label="Idź w górę">↑</button>
+                                <button class="direction-button direction-left" type="button" data-direction="lewo" aria-label="Idź w lewo">←</button>
+                                <button class="direction-button direction-down" type="button" data-direction="dol" aria-label="Idź w dół">↓</button>
+                                <button class="direction-button direction-right" type="button" data-direction="prawo" aria-label="Idź w prawo">→</button>
+                            </div>
+                        </section>
+
+                        <section class="panel actions-panel" aria-labelledby="actions-heading">
+                            <h2 id="actions-heading">Akcje</h2>
+                            <div class="action-list" id="actions"></div>
+                        </section>
+
+                        <section class="panel log-panel" aria-labelledby="log-heading">
+                            <h2 id="log-heading">Wiadomości</h2>
+                            <ol class="event-log" id="event-log" aria-live="polite" aria-relevant="additions"></ol>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <script type="module" src="/ts/app.ts"></script>
+    </body>
+</html>
